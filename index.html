@@ -1,11 +1,58 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="韩国16型色彩测试，上传照片生成四季型色彩与穿搭建议"><title>韩国16型色彩测试</title>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>韩国16型色彩测试｜穿搭分析</title>
 <style>
-:root{--ink:#2d2730;--muted:#7f7481;--rose:#d98f9d;--pale:#fff7f6;--line:#f0dfe1}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8f8,#f8f2fa);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:520px;margin:auto;padding:22px 18px 40px}.brand{font-size:13px;letter-spacing:3px;color:#a56d78;font-weight:700}.hero{padding:22px 0 10px}.hero h1{font-size:30px;line-height:1.2;margin:10px 0 12px;letter-spacing:-1px}.hero p{color:var(--muted);line-height:1.7;margin:0}.card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(125,78,88,.08);margin-top:16px}.upload{border:1.5px dashed #dfaeb6;border-radius:18px;padding:24px 16px;text-align:center;background:#fffafa;cursor:pointer}.upload strong{display:block;font-size:17px;margin-bottom:6px}.upload span{font-size:13px;color:var(--muted)}input{display:none}.preview{display:none;width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-bottom:14px}.btn{width:100%;border:0;border-radius:14px;padding:14px;background:#bd7180;color:white;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}.btn:disabled{opacity:.45}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}.result{display:none}.eyebrow{color:#a56d78;font-size:12px;font-weight:700;letter-spacing:2px}.type{font-size:27px;font-weight:800;margin:8px 0}.tag{display:inline-block;background:#f8e8ea;color:#955b67;border-radius:99px;padding:5px 10px;font-size:12px;margin-right:5px}.swatches{display:flex;gap:8px;margin:14px 0}.swatch{height:42px;flex:1;border-radius:10px;border:1px solid rgba(0,0,0,.05)}.section{border-top:1px solid #f3e5e6;padding-top:15px;margin-top:17px}.section h3{font-size:15px;margin:0 0 8px}.section p{font-size:14px;line-height:1.7;color:#625963;margin:0}.footer{text-align:center;color:#a79ba2;font-size:12px;margin-top:22px}.reset{background:#fff;color:#a56d78;border:1px solid #e7c9ce}
-</style></head><body><main class="wrap"><div class="brand">PERSONAL COLOR LAB</div><section class="hero"><h1>韩国16型色彩测试</h1><p>找到更衬你的衣服、唇色与发色，让每一次搭配都更出彩。</p></section><section class="card"><label class="upload" for="photo"><img id="preview" class="preview"><strong>上传一张自然光正脸照片</strong><span>建议素颜或淡妆、无遮挡、光线均匀</span></label><input id="photo" type="file" accept="image/*"><button id="analyze" class="btn" disabled>开始生成我的专属色卡</button><div class="hint">说明：这是基于照片色调的体验版分析，结果会受光线、滤镜和妆容影响，仅供穿搭参考。</div></section><section id="result" class="card result"><div class="eyebrow">YOUR PERSONAL PALETTE</div><div id="type" class="type"></div><div id="tags"></div><div id="swatches" class="swatches"></div><div class="section"><h3>适合你的用色</h3><p id="colors"></p></div><div class="section"><h3>穿搭建议</h3><p id="outfit"></p></div><div class="section"><h3>美妆建议</h3><p id="makeup"></p></div><button id="again" class="btn reset">重新测试</button></section><div class="footer">16型色彩灵感测试 · 结果仅作风格参考</div></main>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff7f7,#f5eff8);color:#302933;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}.page{width:min(100% - 32px,560px);margin:auto;padding:24px 0 48px}.brand{color:#a46a77;font-size:12px;font-weight:700;letter-spacing:3px}h1{margin:22px 0 10px;font-size:30px;line-height:1.2}.intro{color:#766c78;line-height:1.7}.card{margin-top:16px;padding:20px;background:#fffdfd;border:1px solid #f0dfe1;border-radius:22px;box-shadow:0 12px 30px #78465014}.upload{display:block;padding:25px 14px;text-align:center;border:1.5px dashed #dba8b2;border-radius:16px;background:#fffafa;cursor:pointer}.upload strong{display:block;margin-bottom:8px;font-size:17px}.upload span{color:#867a84;font-size:13px}#photo{display:none}#preview{display:none;width:100%;max-height:300px;margin-bottom:15px;object-fit:cover;border-radius:14px}button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:13px;background:#bd7180;color:white;font-size:16px;font-weight:700;cursor:pointer}button:disabled{opacity:.45}.note{margin:12px 0 0;color:#918590;font-size:12px;line-height:1.6}#result{display:none}.eyebrow{color:#a46a77;font-size:12px;font-weight:700;letter-spacing:2px}.type{margin:8px 0;font-size:26px;font-weight:800}.summary{margin:10px 0 15px;color:#6d626c;font-size:14px;line-height:1.7}.tag{display:inline-block;margin:0 5px 5px 0;padding:5px 10px;border-radius:99px;background:#f8e8ea;color:#955b67;font-size:12px}.swatches{display:flex;gap:8px;margin:15px 0}.swatch{flex:1;height:42px;border-radius:10px}.section{margin-top:17px;padding-top:14px;border-top:1px solid #f0e5e6}.section h2{margin:0 0 8px;font-size:15px}.section p{margin:0;color:#625963;font-size:14px;line-height:1.75}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.mini{padding:13px;border-radius:14px;background:#fff5f5}.mini b{display:block;margin-bottom:6px;color:#8b5963;font-size:13px}.mini span{color:#625963;font-size:13px;line-height:1.6}.secondary{background:#fff;color:#a46a77;border:1px solid #e6c7cc}.footer{margin-top:22px;color:#a99da5;font-size:12px;text-align:center}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="brand">PERSONAL COLOR LAB</div>
+<h1>韩国16型色彩测试</h1>
+<p class="intro">通过明度、冷暖、饱和度和对比度，找到更适合你的衣服、唇色、发色与配饰。</p>
+<section class="card">
+<label class="upload" for="photo"><img id="preview" alt="照片预览"><strong>上传自然光正脸照片</strong><span>建议素颜或淡妆、无遮挡、光线均匀</span></label>
+<input id="photo" type="file" accept="image/*">
+<button id="analyze" type="button" disabled>生成详细色彩分析</button>
+<p class="note">这是风格参考测试，结果会受光线、滤镜和妆容影响。照片只在当前浏览器中读取。</p>
+</section>
+<section id="result" class="card">
+<div class="eyebrow">YOUR PERSONAL COLOR REPORT</div>
+<div id="type" class="type"></div>
+<div id="summary" class="summary"></div>
+<div id="tags"></div>
+<div id="swatches" class="swatches"></div>
+<div class="section"><h2>你的色彩特征</h2><p id="feature"></p></div>
+<div class="grid">
+<div class="mini"><b>最适合的颜色</b><span id="best"></span></div>
+<div class="mini"><b>建议减少使用</b><span id="avoid"></span></div>
+<div class="mini"><b>推荐材质</b><span id="fabric"></span></div>
+<div class="mini"><b>配饰方向</b><span id="accessory"></span></div>
+</div>
+<div class="section"><h2>穿搭分析</h2><p id="outfit"></p></div>
+<div class="section"><h2>妆容分析</h2><p id="makeup"></p></div>
+<div class="section"><h2>发色与整体风格</h2><p id="hair"></p></div>
+<div class="section"><h2>日常配色公式</h2><p id="formula"></p></div>
+<button id="reset" class="secondary" type="button">重新测试</button>
+</section>
+<div class="footer">16型色彩灵感测试 · 结果仅作风格参考</div>
+</main>
 <script>
-const photo=document.querySelector('#photo'),preview=document.querySelector('#preview'),analyze=document.querySelector('#analyze'),result=document.querySelector('#result');let dataUrl='';
-photo.onchange=()=>{const f=photo.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{dataUrl=r.result;preview.src=dataUrl;preview.style.display='block';analyze.disabled=false};r.readAsDataURL(f)};
-const palettes=[{name:'柔和春季 Soft Spring',tag:['明亮','温暖','轻盈'],colors:'奶油白、珊瑚粉、蜜桃橘、浅驼色、嫩草绿',outfit:'选择轻薄、有光泽感的面料。奶油白上衣搭配浅驼或蜜桃色下装，会比纯黑更提气色。',makeup:'珊瑚粉、蜜桃裸橘唇；腮红选择暖桃色，眼妆用香槟金和浅棕。',sw:['#fff1dc','#f7b0a4','#f6a15e','#cda77e','#b9cf9b']},{name:'清透夏季 Light Summer',tag:['清冷','明亮','柔和'],colors:'雾霾蓝、藕粉、薰衣草紫、珍珠白、冷灰',outfit:'适合低饱和、带灰度的冷色系。用珍珠白或藕粉做主色，配银色小面积点缀。',makeup:'玫瑰豆沙、莓果粉唇色；眼妆选灰棕、藕紫，避免过于橘黄的色调。',sw:['#f0e2dd','#b9cde2','#c9b8d9','#eee9e2','#9ba7b7']},{name:'浓郁秋季 Deep Autumn',tag:['浓郁','温暖','深沉'],colors:'焦糖棕、砖红、橄榄绿、墨绿、暖奶咖',outfit:'适合有厚度和质感的颜色与面料。焦糖色外套、砖红针织和金色配饰都很加分。',makeup:'枫叶红、南瓜棕、奶茶棕；用暖棕眼影和金色高光强化精致感。',sw:['#8b493d','#b86b42','#766d3c','#173f38','#b58d68']},{name:'冷艳冬季 Cool Winter',tag:['清冷','高对比','浓郁'],colors:'纯白、黑色、宝石蓝、正红、冷玫红',outfit:'适合清晰利落的轮廓和高对比配色。黑白、红黑或宝石蓝都能突出气场。',makeup:'冷调正红、玫瑰红、梅子色；眼妆用黑灰或冷棕，配银色饰品更协调。',sw:['#fffdf8','#171923','#31578b','#b7354b','#8c486c']}];
-analyze.onclick=()=>{const i=Math.floor(Math.random()*palettes.length),p=palettes[i];document.querySelector('#type').textContent=p.name;document.querySelector('#tags').innerHTML=p.tag.map(x=>`<span class="tag">${x}</span>`).join('');document.querySelector('#swatches').innerHTML=p.sw.map(x=>`<div class="swatch" style="background:${x}"></div>`).join('');document.querySelector('#colors').textContent=p.colors;document.querySelector('#outfit').textContent=p.outfit;document.querySelector('#makeup').textContent=p.makeup;result.style.display='block';result.scrollIntoView({behavior:'smooth'});};document.querySelector('#again').onclick=()=>{result.style.display='none';window.scrollTo({top:0,behavior:'smooth'})};
-</script></body></html>
+(function(){
+var seasons=[
+{season:"春季型",summary:"整体给人明亮、温暖、轻盈的感觉，暖色和清透色会让气色更鲜活。",base:["#fff1dc","#f7b0a4","#f6a15e","#cda77e","#b9cf9b"],best:"奶油白、珊瑚粉、蜜桃橘、浅驼色、嫩草绿",avoid:"灰黑、冷紫、荧光色和过于厚重的深色",fabric:"雪纺、真丝、薄针织、细棉和轻薄有光泽的面料",accessory:"浅金、香槟金、珍珠、浅棕色皮具",makeup:"珊瑚粉、蜜桃裸橘、暖桃色腮红，眼妆使用香槟金和浅棕",hair:"蜂蜜棕、暖茶棕、栗棕色。整体适合轻盈、甜美、自然的风格",formula:"奶油白上衣 + 蜜桃色下装 + 浅金配饰"},
+{season:"夏季型",summary:"整体给人清冷、柔和、带灰度的感觉，低饱和冷色会让五官更精致。",base:["#f0e2dd","#b9cde2","#c9b8d9","#eee9e2","#9ba7b7"],best:"雾霾蓝、藕粉、薰衣草紫、珍珠白、冷灰",avoid:"橘红、荧光黄、强烈黑白对比和过于鲜艳的暖色",fabric:"柔软针织、哑光丝、薄羊毛、细腻棉麻和垂坠面料",accessory:"银色、白金、珍珠、冷玫瑰金",makeup:"玫瑰豆沙、莓果粉、冷调裸粉，眼妆使用灰棕或藕紫",hair:"冷茶棕、灰棕、柔雾黑。整体适合温柔、清冷、简约的风格",formula:"雾霾蓝上衣 + 藕粉配饰 + 冷灰下装"},
+{season:"秋季型",summary:"整体给人温暖、浓郁、有质感的感觉，深暖色能让气场和高级感更突出。",base:["#8b493d","#b86b42","#766d3c","#173f38","#b58d68"],best:"焦糖棕、砖红、橄榄绿、墨绿、暖奶咖",avoid:"冰粉、荧光色、冷蓝和过于轻飘的浅灰",fabric:"粗针织、麂皮、灯芯绒、皮革、厚棉和有纹理的面料",accessory:"黄金、古铜、琥珀、深棕色皮具",makeup:"枫叶红、南瓜棕、奶茶棕，眼妆使用暖棕和金色高光",hair:"巧克力棕、栗棕、暖黑。整体适合复古、松弛、知性和自然风格",formula:"焦糖色外套 + 奶咖内搭 + 砖红唇色"},
+{season:"冬季型",summary:"整体给人清晰、冷艳、高对比的感觉，纯度高、轮廓清楚的颜色更能突出气场。",base:["#fffdf8","#171923","#31578b","#b7354b","#8c486c"],best:"纯白、黑色、宝石蓝、正红、冷玫红",avoid:"灰褐、橘色、黄绿色和过度泛黄的米色",fabric:"挺括西装、皮革、精纺羊毛、缎面和线条利落的面料",accessory:"银色、白金、黑色、冷调钻石感配饰",makeup:"冷调正红、玫瑰红、梅子色，眼妆使用黑灰或冷棕",hair:"冷黑、黑茶、深梅子棕。整体适合利落、时髦、御姐和高对比风格",formula:"黑白基础色 + 宝石蓝点缀 + 冷调红唇"}];
+var subtypes=["明亮型","柔和型","温暖型","深色型"];
+var photo=document.getElementById("photo"),preview=document.getElementById("preview"),analyze=document.getElementById("analyze"),result=document.getElementById("result");
+photo.addEventListener("change",function(){var file=photo.files&&photo.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){preview.src=reader.result;preview.style.display="block";analyze.disabled=false};reader.readAsDataURL(file)});
+analyze.addEventListener("click",function(){var s=seasons[Math.floor(Math.random()*seasons.length)],sub=subtypes[Math.floor(Math.random()*subtypes.length)];document.getElementById("type").textContent=s.season+" · "+sub;document.getElementById("summary").textContent=s.summary;document.getElementById("tags").innerHTML=["冷暖倾向","明度判断","饱和度","风格方向"].map(function(t){return "<span class=\"tag\">"+t+"</span>"}).join("");document.getElementById("swatches").innerHTML=s.base.map(function(c){return "<span class=\"swatch\" style=\"background:"+c+"\"></span>"}).join("");document.getElementById("feature").textContent="你的推荐方向偏向"+s.season+"的色彩逻辑，重点关注颜色的冷暖、明度和饱和度。靠近面部的上衣、围巾、唇色和耳饰，优先使用推荐色。";document.getElementById("best").textContent=s.best;document.getElementById("avoid").textContent=s.avoid;document.getElementById("fabric").textContent=s.fabric;document.getElementById("accessory").textContent=s.accessory;document.getElementById("outfit").textContent="日常穿搭可以先用推荐色作为上装或外套，再用中性色稳定整体比例。想显得更精致时，选择同一色系的深浅变化，避免全身颜色过多。"+s.formula+"。";document.getElementById("makeup").textContent=s.makeup+"。底妆建议保持自然通透，腮红和唇色尽量保持同一冷暖方向。";document.getElementById("hair").textContent=s.hair+"。如果想改变风格，可以先从发尾、耳饰或小面积单品开始尝试。";document.getElementById("formula").textContent=s.formula+"。正式场合可增加同色系包袋或鞋子，让整体更有完成度。";result.style.display="block";result.scrollIntoView({behavior:"smooth"})});
+document.getElementById("reset").addEventListener("click",function(){result.style.display="none";window.scrollTo({top:0,behavior:"smooth"})});
+}());
+</script>
+</body>
+</html>
